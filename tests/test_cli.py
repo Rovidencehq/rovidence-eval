@@ -144,3 +144,16 @@ def test_verify_rejects_inconsistent_report_even_with_recomputed_hash(tmp_path, 
     path.write_text(json.dumps(report))
     p = cli('verify', str(path), '--log', str(EXAMPLES / 'sample_pilot_log.csv'))
     assert p.returncode == 1, p.stdout + p.stderr
+
+
+def test_verify_still_rejects_line_ending_changes(tmp_path):
+    """Git must preserve fixture bytes; verification must not normalize customer files."""
+    from .conftest import ROOT
+
+    original = (EXAMPLES / "sample_pilot_log.csv").read_bytes()
+    assert b"\r\n" not in original, "The checkout must honor .gitattributes eol=lf"
+    changed = tmp_path / "crlf.csv"
+    changed.write_bytes(original.replace(b"\n", b"\r\n"))
+    p = cli("verify", str(ROOT / "tests" / "fixtures" / "web_report.json"), "--log", str(changed))
+    assert p.returncode == 1
+    assert "SHA-256 differs" in p.stderr

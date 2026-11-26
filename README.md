@@ -203,7 +203,7 @@ MIT licensed.
 
 This folder is intended to be the **root of the CLI's own GitHub repository**. GitHub discovers the workflows at `.github/workflows/`; putting this folder inside another repository without moving/adapting the workflows will not run them.
 
-CI runs on pushes, pull requests and manual dispatch. It tests Python 3.9, 3.12 and 3.14 on Linux plus Python 3.12 on Windows. A separate job builds an sdist and a wheel from that sdist, checks their PyPI metadata, installs the wheel, exercises its bundled examples outside the checkout, and runs the full suite against the installed package. The tested distributions are saved as a workflow artifact.
+CI runs on pushes, pull requests and manual dispatch. It tests Python 3.9 on Ubuntu 22.04, Python 3.12 and 3.14 on the current Ubuntu runner, plus Python 3.12 on Windows. Python 3.9 uses a fixed runner because setup-python does not provide it for Ubuntu 26.04. `.gitattributes` keeps text files on LF line endings, including on Windows, so the sample CSV retains the exact byte hash recorded in the web-report fixture. A separate job builds an sdist and a wheel from that sdist, checks their PyPI metadata, installs the wheel, exercises its bundled examples outside the checkout, and runs the full suite against the installed package. The tested distributions are saved as a workflow artifact.
 
 ### One-time setup
 
