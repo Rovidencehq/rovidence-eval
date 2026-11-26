@@ -196,40 +196,18 @@ pip install -e ".[test]" && pytest
 ```sh
 cd ../rovidence-web && node --import tsx ../rovidence-eval/tools/gen_vectors.mts ../rovidence-eval/tests/fixtures/ts_vectors.json
 ```
+### Each release: bump the version and push
 
-MIT licensed.
+1. Increase `__version__` in `src/rovidence_eval/__init__.py`, for example from `0.1.0` to `0.1.1`.
+2. Commit and push to the repository's **default branch**, or merge a pull request containing the version bump.
+3. **Publish to PyPI** detects the changed version, runs the full CI and package checks, creates tag `v0.1.1` and publishes a GitHub release with generated release notes, then uploads the exact tested distributions to PyPI. No manual tag or release is needed. Approve the `pypi` environment only if you configured a reviewer.
+4. Confirm installation: `pip install rovidence-eval==0.1.1`, then `rovidence-eval --version`.
 
-## CI and publishing to PyPI
+Unchanged versions and pushes to other branches do not release. Version decreases fail. Prerelease versions such as `0.2.0rc1` create GitHub prereleases. On an initial push with no previous version file, the current version is treated as the first release.
 
-This folder is intended to be the **root of the CLI's own GitHub repository**. GitHub discovers the workflows at `.github/workflows/`; putting this folder inside another repository without moving/adapting the workflows will not run them.
+The workflow uses GitHub's built-in token to create the release and publishes to PyPI in the same run. No personal access token is needed. Keep the Trusted Publisher workflow filename as **`release.yml`**. If your `pypi` environment previously allowed only tags, also allow the default branch: automatic releases run from that branch.
 
-CI runs on pushes, pull requests and manual dispatch. It tests Python 3.9 on Ubuntu 22.04, Python 3.12 and 3.14 on the current Ubuntu runner, plus Python 3.12 on Windows. Python 3.9 uses a fixed runner because setup-python does not provide it for Ubuntu 26.04. `.gitattributes` keeps text files on LF line endings, including on Windows, so the sample CSV retains the exact byte hash recorded in the web-report fixture. A separate job builds an sdist and a wheel from that sdist, checks their PyPI metadata, installs the wheel, exercises its bundled examples outside the checkout, and runs the full suite against the installed package. The tested distributions are saved as a workflow artifact.
-
-### One-time setup
-
-1. Push this directory as a GitHub repository and enable Actions.
-2. Create a GitHub Actions environment named **`pypi`** under Settings → Environments. Restrict it to release tags (`v*`); add a required reviewer if you want approval before publishing.
-3. In [PyPI's publishing settings](https://pypi.org/manage/account/publishing/), add a pending GitHub Trusted Publisher for a new project (or add one in the existing project's Publishing settings):
-
-   | Field | Value |
-   |---|---|
-   | PyPI project name | `rovidence-eval` |
-   | Owner | Your GitHub user or organization |
-   | Repository | The CLI repository name |
-   | Workflow filename | `release.yml` |
-   | Environment | `pypi` |
-
-   Use the exact GitHub owner and repository you chose. A pending publisher does not reserve a project name; if the name is unavailable, choose another name and update the package metadata and links first. No PyPI API token or GitHub secret is needed. See [PyPI's Trusted Publishing guide](https://docs.pypi.org/trusted-publishers/using-a-publisher/).
-
-### Each release
-
-1. Set `__version__` in `src/rovidence_eval/__init__.py` (the single version source). The initial release is `0.1.0`.
-2. Commit and push the changes, then wait for **CI** to pass.
-3. On GitHub, create and **publish a release** with a matching tag, for example **`v0.1.0`**, targeting that tested commit. A draft release or a tag push alone does not publish the package.
-4. **Publish to PyPI** reruns CI, checks that the tag matches the built version, and uploads those exact tested distributions. Approve the `pypi` environment if you configured a reviewer.
-5. Confirm installation in a fresh environment: `pip install rovidence-eval==0.1.0`, then `rovidence-eval --version` and `rovidence-eval init`.
-
-PyPI does not allow replacing an uploaded version. Fix a published release by incrementing the version and publishing a new matching tag. The workflow intentionally does not skip existing files, so a duplicate release fails visibly.
+Publishing a release manually remains supported. Its tag must match the package version, and the full checks still run. If automatic publishing fails after the GitHub release is created, rerun the failed workflow jobs; do not move an existing tag to another commit. PyPI does not allow replacing an uploaded version, so fixes to a published package require a new version. Duplicate uploads fail visibly.
 
 ### Check a release locally without uploading
 
