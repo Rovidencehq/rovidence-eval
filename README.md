@@ -11,11 +11,19 @@ It is deterministic and runs offline. It implements the published [Rovidence met
 ```sh
 pip install rovidence-eval
 ```
+or 
+```sh
+python -m pip install rovidence-eval
+```
 
-Python 3.9 or later.
+Python 3.9 or later. Check the installation with `rovidence-eval --version`. If your Python installation is managed by your OS, install in a virtual environment or use `pipx install rovidence-eval`.
 
 ## Quick start
-Prefer a browser version or need to share a visual summary with non-technical stakeholders? Use the web version at https://rovidence.com/tools/robot-pilot-evaluator.
+
+Prefer a browser version? Use the free [pilot evaluator](https://rovidence.com/tools/robot-pilot-evaluator), with no signup or installation.
+
+Now let's proceed to setup.
+Run these commands in an empty working directory:
 
 ```sh
 rovidence-eval init        # writes sample_pilot_log.csv and acceptance_gates.yaml
@@ -36,7 +44,46 @@ Payback                  ≤ 24 months            22 months    PASS
  CONDITIONAL GO   5 of 7 acceptance gates met
 ```
 
-The sample is generated demo data for a 12-week AMR pilot.
+The sample is a generated demo data for a 12-week AMR pilot. It intentionally returns **CONDITIONAL GO** with exit code **2**; this is a pilot result, not a command failure.
+
+## Evaluate your own pilot
+
+1. Create a separate working folder with an empty CSV template and starter gates:
+
+   ```sh
+   rovidence-eval init my-pilot --blank
+   cd my-pilot
+   ```
+
+2. Fill `pilot_log.csv` with your shift or daily data. Keep the template headers and export as **CSV UTF-8**, with dates as `YYYY-MM-DD`. Hours and minutes are **fleet totals**: 12 robots scheduled for 8 hours means `operating_hours=96`. Downtime, charging losses and safety-check downtime must not overlap or exceed the scheduled minutes.
+3. Edit `acceptance_gates.yaml` with your agreed thresholds. Delete any gate you don't need. The starter thresholds are examples, not recommendations. If you set `pilot_start`, rows before that date are ignored.
+4. Evaluate and save a report:
+
+   ```sh
+   rovidence-eval run pilot_log.csv --gates acceptance_gates.yaml --out report.json
+   ```
+
+The terminal shows measured values against your targets. `report.json` contains the metrics, gates, verdict, weekly results and config used. Evaluation runs locally; it does not upload or publish your data.
+
+If your export has different headers or units, rename/convert them to the [CSV format](https://github.com/Rovidencehq/rovidence-eval/blob/main/docs/reference.md#pilot-log-csv), or use the browser evaluator to map columns and download the converted CSV and gates for the CLI.
+
+## Save and verify results
+
+```sh
+# JSON on stdout, suitable for another program
+rovidence-eval run pilot_log.csv -g acceptance_gates.yaml --format json
+
+# A readable Markdown file, including weekly results
+rovidence-eval run pilot_log.csv -g acceptance_gates.yaml --out report.md
+
+# Show weekly results in the terminal
+rovidence-eval run pilot_log.csv -g acceptance_gates.yaml --weeks
+
+# Check the JSON report and reproduce its results from the exact original CSV
+rovidence-eval verify report.json --log pilot_log.csv
+```
+
+Keep the original CSV unchanged: even changing its line endings changes its hash. Reports are self-reported results until the underlying evidence is reviewed; a passing verdict or matching hash does not independently verify the source data.
 
 ## Inputs
 
@@ -47,7 +94,7 @@ date,shift,operating_hours,assigned_tasks,completed_tasks,failures,failure_cause
 2026-06-08,Early,96,2568,2446,0,,30,0,39,exception_handling:22;rescue:12;restock_support:5,14,296,0,200,5.2,28.1
 ```
 
-The whole file is validated before anything is calculated. Errors are reported with their row numbers. See the [column reference](docs/reference.md#pilot-log-csv).
+The whole file is validated before anything is calculated. Errors are reported with their row numbers. See the [column reference](https://github.com/Rovidencehq/rovidence-eval/blob/main/docs/reference.md#pilot-log-csv).
 
 **Gates (YAML):** your thresholds. Leave out any gate you don't need:
 
@@ -60,7 +107,7 @@ gates:
   interventions_max_per_1000_tasks: 10
 ```
 
-Cost per task and payback gates also need a `costs` and `baseline` section. See the [config reference](docs/reference.md#config-acceptance_gatesyaml).
+Cost per task needs `costs.robot_monthly_cost` and `costs.labor_rate`. Payback also needs `baseline.manual_throughput_per_hour` and `costs.total_investment`. A configured gate with missing inputs counts as a miss. See the [config reference](https://github.com/Rovidencehq/rovidence-eval/blob/main/docs/reference.md#config-acceptance_gatesyaml).
 
 ## Verdict and exit codes
 
@@ -87,11 +134,7 @@ For example, `--format json` includes both:
 }
 ```
 
-Other exit codes: `3` invalid input, `4` no gates configured, `64` usage error. A scheduled job can therefore act on the result directly:
-
-```sh
-rovidence-eval run weekly_export.csv -g acceptance_gates.yaml -o report.json || notify-team "$?"
-```
+Other exit codes: `3` invalid input and `64` usage error. In scripts or CI, handle codes `1` and `2` as pilot verdicts, separately from validation and usage errors. The report is still written for GO, CONDITIONAL GO, NO-GO and no-gates results.
 
 ## Commands
 
@@ -102,6 +145,18 @@ rovidence-eval run weekly_export.csv -g acceptance_gates.yaml -o report.json || 
 | `verify REPORT [--log LOG]` | Check that a JSON report hasn't been edited and, with `--log`, that it reproduces from that file |
 | `push LOG --api-key KEY` | Upload rows to a private evaluation on rovidence.com (optional) |
 | `schema columns\|config\|report` | Print a JSON Schema |
+
+## Common problems
+
+| Problem | What to check |
+|---|---|
+| `rovidence-eval` is not found | Activate the environment where you installed it; check with `python -m pip show rovidence-eval` |
+| Row validation errors | Keep every required header, use non-negative numbers and whole-number counts, and ensure completed tasks do not exceed assigned tasks |
+| Date or encoding errors | Export as CSV UTF-8 and use real `YYYY-MM-DD` dates without timestamps |
+| Unexpected cost/payback misses | Enter the required costs and baseline, or remove those gates |
+| NO VERDICT | Configure at least one gate; without `--gates`, the CLI uses `./acceptance_gates.yaml` if present |
+
+Run `rovidence-eval --help` or `rovidence-eval run --help` for command options. See the [full reference](https://github.com/Rovidencehq/rovidence-eval/blob/main/docs/reference.md) for all columns, formulas and configuration fields.
 
 ## Python API
 
@@ -118,16 +173,7 @@ report.model_dump_json(by_alias=True)
 
 Invalid input raises `PilotDataError`; its `.errors` list holds the row-numbered messages. Lower-level functions are also exported: `parse_pilot_csv`, `aggregate_weeks`, `compute_metrics`, `evaluate_gates` and `verdict_for`.
 
-## Development
-
-```sh
-pip install -e ".[test]"
-pytest
-```
-
-The tests compare results against vectors generated from the Rovidence app's TypeScript engine (`tests/fixtures/ts_vectors.json`). Regenerate them with `tools/gen_vectors.mts` after any change to the methodology.
-
-To release, bump `__version__` in `src/rovidence_eval/__init__.py` and merge to the default branch. CI runs the tests, creates the GitHub release and publishes to PyPI.
+Contributing? See the [development guide](https://github.com/Rovidencehq/rovidence-eval/blob/main/CONTRIBUTING.md).
 
 ## License
 

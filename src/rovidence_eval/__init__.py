@@ -1,6 +1,6 @@
 """rovidence-eval: vendor-neutral robot pilot acceptance checks, using Rovidence's published methodology."""
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 from .calculator import Baseline, Costs, Metrics, PilotInputs, compute_metrics, js_round, sum_inputs  # noqa: E402
 from .csvlog import CSV_COLUMNS, OPTIONAL_COLUMNS, aggregate_weeks, parse_pilot_csv  # noqa: E402

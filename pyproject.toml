@@ -41,7 +41,7 @@ path = "src/rovidence_eval/__init__.py"
 packages = ["src/rovidence_eval"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "examples", "schemas", "scripts", "docs", "README.md", "LICENSE"]
+include = ["src", "tests", "examples", "schemas", "scripts", "docs", "README.md", "CONTRIBUTING.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -81,7 +81,7 @@ Each value is rounded to the precision it is reported at before it is compared w
 - `config_sha256`: SHA-256 hash of the config used
 - `report_sha256`: SHA-256 hash of the report itself, calculated with that field left blank
 
-`rovidence-eval verify report.json` checks `report_sha256`. With `--log pilot.csv` it also checks `input_sha256` and re-runs the evaluation to confirm the same verdict. These are hashes, not signatures: they show that the report is unchanged and reproducible, but they don't prove that the log itself is genuine. Reports downloaded from the browser evaluator use the same format. JSON Schema: `rovidence-eval schema report`.
+`rovidence-eval verify report.json` checks `report_sha256`. With `--log pilot.csv` it also checks `input_sha256` and re-runs the evaluation to compare all calculated report results. Verification also checks that `config_sha256` matches the embedded config. These are hashes, not signatures: they show that the report is unchanged and reproducible, but they don't prove that the log itself is genuine. Reports downloaded from the browser evaluator use the same format. JSON Schema: `rovidence-eval schema report`.
 
 
 ### Verdict values and display labels

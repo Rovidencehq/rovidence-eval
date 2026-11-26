@@ -183,3 +183,13 @@ def test_verdict_values_and_labels_across_output_formats(tmp_path, gates, verdic
     if verdict in ('CONDITIONAL_GO', 'NO_GO'):
         assert verdict not in terminal.stdout
         assert verdict not in markdown.stdout
+
+
+def test_blank_starter_config_is_valid_before_costs_are_entered(tmp_path):
+    assert cli("init", str(tmp_path), "--blank").returncode == 0
+    p = cli("run", str(EXAMPLES / "sample_pilot_log.csv"), "--gates", str(tmp_path / "acceptance_gates.yaml"), "--format", "json")
+    assert p.returncode == 1, p.stdout + p.stderr
+    report = json.loads(p.stdout)
+    assert report["verdict"] == "NO_GO"
+    assert report["gates_total"] == 5
+    assert report["config"]["costs"]["robot_monthly_cost"] is None

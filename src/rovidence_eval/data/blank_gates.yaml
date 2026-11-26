@@ -20,9 +20,9 @@ baseline:
   fte_hours_per_week: 37.5
 
 costs:
-  # robot_monthly_cost: 0
+  robot_monthly_cost: null  # enter a number when using financial gates
   # integration_cost: 0
   # integration_amort_months: 36
   # maintenance_monthly: 0
-  # labor_rate: 0
+  labor_rate: null          # fully loaded labour cost per hour
   # total_investment: 0
