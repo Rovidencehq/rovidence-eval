@@ -162,7 +162,7 @@ def init(
 
 
 def _resource(name: str) -> str:
-    return resources.files("rovidence_eval").joinpath("data", name).read_text(encoding="utf-8")
+    return resources.files("rovidence_eval").joinpath("data").joinpath(name).read_text(encoding="utf-8")
 
 
 @app.command()
