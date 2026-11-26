@@ -1,0 +1,353 @@
+{
+  "$defs": {
+    "BaselineConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "manual_throughput_per_hour": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tasks per labour hour in the manual process. Needed for payback.",
+          "title": "Manual Throughput Per Hour"
+        },
+        "error_rate_pct": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Manual error rate, % (context only).",
+          "title": "Error Rate Pct"
+        },
+        "labor_hours_per_shift": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Manual labour hours per shift (context only).",
+          "title": "Labor Hours Per Shift"
+        },
+        "cycle_time_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Manual cycle time, seconds (context only).",
+          "title": "Cycle Time Sec"
+        },
+        "minutes_per_intervention": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Operator minutes per intervention (default 2).",
+          "title": "Minutes Per Intervention"
+        },
+        "fte_hours_per_week": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hours in one full-time role (default 37.5).",
+          "title": "Fte Hours Per Week"
+        }
+      },
+      "title": "BaselineConfig",
+      "type": "object"
+    },
+    "CostsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "robot_monthly_cost": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fleet lease/RaaS fee or capex amortisation per month.",
+          "title": "Robot Monthly Cost"
+        },
+        "integration_cost": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One-off integration cost.",
+          "title": "Integration Cost"
+        },
+        "integration_amort_months": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Months to amortise integration over.",
+          "title": "Integration Amort Months"
+        },
+        "maintenance_monthly": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maintenance per month.",
+          "title": "Maintenance Monthly"
+        },
+        "labor_rate": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fully loaded labour rate per hour.",
+          "title": "Labor Rate"
+        },
+        "total_investment": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Total upfront investment, used for payback.",
+          "title": "Total Investment"
+        }
+      },
+      "title": "CostsConfig",
+      "type": "object"
+    },
+    "GatesConfig": {
+      "additionalProperties": false,
+      "description": "Acceptance gates: the buyer's go/no-go thresholds, set before the pilot. Leave a gate out to skip it.",
+      "properties": {
+        "availability_min_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum availability, % (e.g. 92).",
+          "title": "Availability Min Pct"
+        },
+        "mtbf_min_hours": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum MTBF, fleet operating hours per failure.",
+          "title": "Mtbf Min Hours"
+        },
+        "mttr_max_minutes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum MTTR, minutes per failure.",
+          "title": "Mttr Max Minutes"
+        },
+        "mission_success_min_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum mission success, % of assigned tasks completed.",
+          "title": "Mission Success Min Pct"
+        },
+        "interventions_max_per_1000_tasks": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum human interventions per 1,000 completed tasks.",
+          "title": "Interventions Max Per 1000 Tasks"
+        },
+        "cost_per_task_max": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum fully loaded cost per completed task. Needs costs.",
+          "title": "Cost Per Task Max"
+        },
+        "payback_max_months": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum payback, months. Needs costs and baseline.",
+          "title": "Payback Max Months"
+        }
+      },
+      "title": "GatesConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Everything about a pilot except the log itself. Usually stored as acceptance_gates.yaml.",
+  "properties": {
+    "pilot_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pilot Name"
+    },
+    "vendor_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vendor Name"
+    },
+    "pilot_start": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Day 1 of week 1. Rows before it are ignored. Defaults to the earliest row.",
+      "title": "Pilot Start"
+    },
+    "currency": {
+      "default": "GBP",
+      "description": "ISO currency code for costs; display only.",
+      "title": "Currency",
+      "type": "string"
+    },
+    "gates": {
+      "$ref": "#/$defs/GatesConfig"
+    },
+    "baseline": {
+      "$ref": "#/$defs/BaselineConfig"
+    },
+    "costs": {
+      "$ref": "#/$defs/CostsConfig"
+    }
+  },
+  "title": "PilotConfig",
+  "type": "object"
+}

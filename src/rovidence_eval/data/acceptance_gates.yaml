@@ -1,0 +1,32 @@
+# Rovidence pilot config: acceptance gates, baseline and costs.
+# Illustrative values for the sample 12-week AMR each-picking pilot in sample_pilot_log.csv.
+# The log is generated demo data; it reproduces https://rovidence.com/sample-report exactly.
+pilot_name: "AMR each-picking pilot (illustrative sample)"
+vendor_name: "Vendor A"
+pilot_start: 2026-06-08     # day 1 of week 1; defaults to the earliest row
+currency: GBP
+
+# The buyer's go/no-go thresholds, set before the pilot. Delete a line to skip that gate.
+gates:
+  availability_min_pct: 92          # uptime ÷ scheduled time; charging and safety checks count against it
+  mtbf_min_hours: 200               # fleet operating hours per failure
+  mttr_max_minutes: 60              # repair minutes per failure
+  mission_success_min_pct: 95       # completed ÷ assigned tasks
+  interventions_max_per_1000_tasks: 10
+  cost_per_task_max: 0.15           # needs costs below
+  payback_max_months: 24            # needs costs and baseline below
+
+# Pre-pilot manual process. manual_throughput_per_hour is needed for payback.
+baseline:
+  manual_throughput_per_hour: 92    # tasks per labour hour
+  minutes_per_intervention: 2       # operator time per intervention (default 2)
+  fte_hours_per_week: 37.5          # one full-time role (default 37.5)
+
+# Pilot economics. robot_monthly_cost and labor_rate are needed for cost per task.
+costs:
+  robot_monthly_cost: 20400         # 12 AMRs × £1,700/month RaaS
+  integration_cost: 84000
+  integration_amort_months: 36
+  maintenance_monthly: 1950
+  labor_rate: 17.8                  # fully loaded, per hour
+  total_investment: 273000          # integration, site prep, Wi-Fi, chargers, commissioning, training

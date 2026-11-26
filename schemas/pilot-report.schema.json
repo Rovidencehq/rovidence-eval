@@ -1,0 +1,610 @@
+{
+  "$defs": {
+    "CauseShare": {
+      "properties": {
+        "cause": {
+          "title": "Cause",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "count": {
+          "title": "Count",
+          "type": "number"
+        },
+        "share": {
+          "title": "Share",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cause",
+        "label",
+        "count",
+        "share"
+      ],
+      "title": "CauseShare",
+      "type": "object"
+    },
+    "Findings": {
+      "properties": {
+        "avg_temp_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Avg Temp C"
+        },
+        "temp_band": {
+          "title": "Temp Band",
+          "type": "string"
+        },
+        "top_failure_cause": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CauseShare"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "top_intervention_cause": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CauseShare"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intervention_operator_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intervention Operator Hours"
+        },
+        "intervention_fte_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intervention Fte Share"
+        },
+        "intervention_burden_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intervention Burden Text"
+        },
+        "safety_events": {
+          "title": "Safety Events",
+          "type": "number"
+        },
+        "safety_check_minutes": {
+          "title": "Safety Check Minutes",
+          "type": "number"
+        }
+      },
+      "required": [
+        "avg_temp_c",
+        "temp_band",
+        "top_failure_cause",
+        "top_intervention_cause",
+        "intervention_operator_hours",
+        "intervention_fte_share",
+        "intervention_burden_text",
+        "safety_events",
+        "safety_check_minutes"
+      ],
+      "title": "Findings",
+      "type": "object"
+    },
+    "GateOutcome": {
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "min",
+            "max"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Measured value at reporting precision, in the gate's unit.",
+          "title": "Value"
+        },
+        "pass": {
+          "title": "Pass",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "threshold_text": {
+          "title": "Threshold Text",
+          "type": "string"
+        },
+        "value_text": {
+          "title": "Value Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "direction",
+        "unit",
+        "threshold",
+        "value",
+        "pass",
+        "threshold_text",
+        "value_text"
+      ],
+      "title": "GateOutcome",
+      "type": "object"
+    },
+    "Integrity": {
+      "properties": {
+        "algorithm": {
+          "const": "sha256",
+          "default": "sha256",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "input_sha256": {
+          "description": "SHA-256 of the pilot log bytes as read.",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "config_sha256": {
+          "description": "SHA-256 of the canonical JSON of the pilot config.",
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "report_sha256": {
+          "description": "SHA-256 of this report's canonical JSON with this field blank. `rovidence-eval verify` checks it.",
+          "title": "Report Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_sha256",
+        "config_sha256",
+        "report_sha256"
+      ],
+      "title": "Integrity",
+      "type": "object"
+    },
+    "PilotInfo": {
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "vendor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vendor"
+        },
+        "start_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Start Date"
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "End Date"
+        },
+        "weeks": {
+          "title": "Weeks",
+          "type": "integer"
+        },
+        "period_days": {
+          "title": "Period Days",
+          "type": "integer"
+        },
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        },
+        "rows_skipped_before_start": {
+          "title": "Rows Skipped Before Start",
+          "type": "integer"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "vendor",
+        "start_date",
+        "end_date",
+        "weeks",
+        "period_days",
+        "rows",
+        "rows_skipped_before_start",
+        "currency"
+      ],
+      "title": "PilotInfo",
+      "type": "object"
+    },
+    "WeekResult": {
+      "properties": {
+        "week": {
+          "title": "Week",
+          "type": "integer"
+        },
+        "start_date": {
+          "format": "date",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "period_days": {
+          "title": "Period Days",
+          "type": "integer"
+        },
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        },
+        "shift": {
+          "title": "Shift",
+          "type": "string"
+        },
+        "avg_temp_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Avg Temp C"
+        },
+        "operating_hours": {
+          "title": "Operating Hours",
+          "type": "number"
+        },
+        "completed_tasks": {
+          "title": "Completed Tasks",
+          "type": "number"
+        },
+        "failures": {
+          "title": "Failures",
+          "type": "number"
+        },
+        "interventions": {
+          "title": "Interventions",
+          "type": "number"
+        },
+        "availability": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Availability"
+        },
+        "mtbf": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mtbf"
+        },
+        "mttr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mttr"
+        },
+        "mission_success": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mission Success"
+        },
+        "intervention_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intervention Rate"
+        },
+        "cost_per_task": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cost Per Task"
+        }
+      },
+      "required": [
+        "week",
+        "start_date",
+        "period_days",
+        "rows",
+        "shift",
+        "avg_temp_c",
+        "operating_hours",
+        "completed_tasks",
+        "failures",
+        "interventions",
+        "availability",
+        "mtbf",
+        "mttr",
+        "mission_success",
+        "intervention_rate",
+        "cost_per_task"
+      ],
+      "title": "WeekResult",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "report_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Report Version",
+      "type": "string"
+    },
+    "tool": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Tool",
+      "type": "object"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "evidence_note": {
+      "title": "Evidence Note",
+      "type": "string"
+    },
+    "pilot": {
+      "$ref": "#/$defs/PilotInfo"
+    },
+    "verdict": {
+      "anyOf": [
+        {
+          "enum": [
+            "GO",
+            "CONDITIONAL_GO",
+            "NO_GO"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Verdict"
+    },
+    "verdict_label": {
+      "title": "Verdict Label",
+      "type": "string"
+    },
+    "gates_passed": {
+      "title": "Gates Passed",
+      "type": "integer"
+    },
+    "gates_total": {
+      "title": "Gates Total",
+      "type": "integer"
+    },
+    "recommendation": {
+      "title": "Recommendation",
+      "type": "string"
+    },
+    "conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Conditions",
+      "type": "array"
+    },
+    "gates": {
+      "items": {
+        "$ref": "#/$defs/GateOutcome"
+      },
+      "title": "Gates",
+      "type": "array"
+    },
+    "metrics": {
+      "additionalProperties": true,
+      "title": "Metrics",
+      "type": "object"
+    },
+    "totals": {
+      "additionalProperties": true,
+      "title": "Totals",
+      "type": "object"
+    },
+    "findings": {
+      "$ref": "#/$defs/Findings"
+    },
+    "failure_breakdown": {
+      "items": {
+        "$ref": "#/$defs/CauseShare"
+      },
+      "title": "Failure Breakdown",
+      "type": "array"
+    },
+    "intervention_breakdown": {
+      "items": {
+        "$ref": "#/$defs/CauseShare"
+      },
+      "title": "Intervention Breakdown",
+      "type": "array"
+    },
+    "weeks": {
+      "items": {
+        "$ref": "#/$defs/WeekResult"
+      },
+      "title": "Weeks",
+      "type": "array"
+    },
+    "config": {
+      "additionalProperties": true,
+      "title": "Config",
+      "type": "object"
+    },
+    "methodology": {
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Methodology",
+      "type": "array"
+    },
+    "integrity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Integrity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "tool",
+    "generated_at",
+    "evidence_note",
+    "pilot",
+    "verdict",
+    "verdict_label",
+    "gates_passed",
+    "gates_total",
+    "recommendation",
+    "conditions",
+    "gates",
+    "metrics",
+    "totals",
+    "findings",
+    "failure_breakdown",
+    "intervention_breakdown",
+    "weeks",
+    "config",
+    "methodology"
+  ],
+  "title": "PilotReport",
+  "type": "object"
+}

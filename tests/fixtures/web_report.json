@@ -1,0 +1,535 @@
+{
+  "report_version": "1",
+  "tool": {
+    "name": "rovidence.com pilot evaluator",
+    "version": "web",
+    "methodology": "https://rovidence.com/methodology"
+  },
+  "generated_at": "2026-11-26T00:00:00+00:00",
+  "evidence_note": "Computed in the browser by the Rovidence pilot evaluator from the supplied log. Not reviewed by Rovidence: treat every figure as self-reported (Tier 3) until the underlying export is verified.",
+  "pilot": {
+    "name": "AMR each-picking pilot (illustrative sample)",
+    "vendor": "Vendor A",
+    "start_date": "2026-06-08",
+    "end_date": "2026-08-29",
+    "weeks": 12,
+    "period_days": 84,
+    "rows": 216,
+    "rows_skipped_before_start": 0,
+    "currency": "GBP"
+  },
+  "verdict": "CONDITIONAL_GO",
+  "verdict_label": "CONDITIONAL GO",
+  "gates_passed": 5,
+  "gates_total": 7,
+  "recommendation": "Proceed to a phased rollout, conditional on the vendor closing the gaps on availability and interventions. Re-measure all acceptance gates at 90 days.",
+  "conditions": [
+    "Vendor to demonstrate availability ≥ 92% (measured 91.2%) at re-measurement.",
+    "Vendor to demonstrate interventions ≤ 10 / 1,000 tasks (measured 14.3 / 1,000 tasks) at re-measurement."
+  ],
+  "gates": [
+    {
+      "key": "availability_min_pct",
+      "label": "Availability",
+      "direction": "min",
+      "unit": "%",
+      "threshold": 92,
+      "value": 91.2,
+      "pass": false,
+      "note": null,
+      "threshold_text": "≥ 92%",
+      "value_text": "91.2%"
+    },
+    {
+      "key": "mtbf_min_hours",
+      "label": "MTBF",
+      "direction": "min",
+      "unit": "h",
+      "threshold": 200,
+      "value": 212,
+      "pass": true,
+      "note": null,
+      "threshold_text": "≥ 200 h",
+      "value_text": "212 h"
+    },
+    {
+      "key": "mttr_max_minutes",
+      "label": "MTTR",
+      "direction": "max",
+      "unit": "min",
+      "threshold": 60,
+      "value": 47,
+      "pass": true,
+      "note": null,
+      "threshold_text": "≤ 60 min",
+      "value_text": "47 min"
+    },
+    {
+      "key": "mission_success_min_pct",
+      "label": "Mission success",
+      "direction": "min",
+      "unit": "%",
+      "threshold": 95,
+      "value": 96.8,
+      "pass": true,
+      "note": null,
+      "threshold_text": "≥ 95%",
+      "value_text": "96.8%"
+    },
+    {
+      "key": "interventions_max_per_1000_tasks",
+      "label": "Interventions",
+      "direction": "max",
+      "unit": "/ 1,000 tasks",
+      "threshold": 10,
+      "value": 14.3,
+      "pass": false,
+      "note": null,
+      "threshold_text": "≤ 10 / 1,000 tasks",
+      "value_text": "14.3 / 1,000 tasks"
+    },
+    {
+      "key": "cost_per_task_max",
+      "label": "Cost per task",
+      "direction": "max",
+      "unit": "£",
+      "threshold": 0.15,
+      "value": 0.14,
+      "pass": true,
+      "note": null,
+      "threshold_text": "≤ £0.15",
+      "value_text": "£0.14"
+    },
+    {
+      "key": "payback_max_months",
+      "label": "Payback",
+      "direction": "max",
+      "unit": "months",
+      "threshold": 24,
+      "value": 22,
+      "pass": true,
+      "note": null,
+      "threshold_text": "≤ 24 months",
+      "value_text": "22 months"
+    }
+  ],
+  "metrics": {
+    "period_days": 84,
+    "months": 2.759753593429158,
+    "operating_hours": 20736,
+    "failures": 98,
+    "uptime_hours": 18911.2,
+    "availability": 0.9119984567901235,
+    "mtbf": 211.59183673469389,
+    "mttr": 47,
+    "mission_success": 0.9680000363000013,
+    "intervention_rate": 14.3,
+    "cost_per_task": 0.13999315291324435,
+    "payback_months": 22.01000310513542,
+    "monthly_cost": 32465.078794642857,
+    "monthly_baseline_labor_cost": 44868.53002070393,
+    "monthly_benefit": 12403.451226061075,
+    "support_labor_cost": 21475.7,
+    "lost_hours": {
+      "downtime": 500,
+      "charging": 1305.4666666666667,
+      "safety_checks": 19.333333333333332
+    }
+  },
+  "totals": {
+    "operating_hours": 20736,
+    "assigned_tasks": 661157,
+    "completed_tasks": 640000,
+    "failures": 98,
+    "failure_causes": {
+      "software": 18,
+      "connectivity": 14,
+      "operator_override": 8,
+      "thermal": 37,
+      "charging": 11,
+      "mechanical": 10
+    },
+    "downtime_minutes": 30000,
+    "repair_minutes": 4606,
+    "interventions": 9152,
+    "intervention_causes": {
+      "exception_handling": 5583,
+      "rescue": 2105,
+      "restock_support": 1464
+    },
+    "charging_events": 3456,
+    "charging_minutes_lost": 78328,
+    "safety_events": 3,
+    "safety_check_downtime": 1160,
+    "support_labor_hours": 1206.5
+  },
+  "findings": {
+    "avg_temp_c": 31,
+    "temp_band": ">30°C",
+    "top_failure_cause": {
+      "cause": "thermal",
+      "label": "Thermal faults",
+      "count": 37,
+      "share": 0.37755102040816324
+    },
+    "top_intervention_cause": {
+      "cause": "exception_handling",
+      "label": "Exception handling (damaged / unreadable items)",
+      "count": 5583,
+      "share": 0.6100305944055944
+    },
+    "intervention_operator_hours": 305.06666666666666,
+    "intervention_fte_share": 0.6779259259259259,
+    "intervention_burden_text": "At ~2 minutes per intervention, that's ~305 hours of operator time over 12 weeks — roughly 68% of a full-time role shifted onto your floor team.",
+    "safety_events": 3,
+    "safety_check_minutes": 1160
+  },
+  "failure_breakdown": [
+    {
+      "cause": "thermal",
+      "label": "Thermal faults",
+      "count": 37,
+      "share": 0.37755102040816324
+    },
+    {
+      "cause": "software",
+      "label": "Software",
+      "count": 18,
+      "share": 0.1836734693877551
+    },
+    {
+      "cause": "connectivity",
+      "label": "Connectivity",
+      "count": 14,
+      "share": 0.14285714285714285
+    },
+    {
+      "cause": "charging",
+      "label": "Charging",
+      "count": 11,
+      "share": 0.11224489795918367
+    },
+    {
+      "cause": "mechanical",
+      "label": "Mechanical",
+      "count": 10,
+      "share": 0.10204081632653061
+    },
+    {
+      "cause": "operator_override",
+      "label": "Operator override",
+      "count": 8,
+      "share": 0.08163265306122448
+    }
+  ],
+  "intervention_breakdown": [
+    {
+      "cause": "exception_handling",
+      "label": "Exception handling (damaged / unreadable items)",
+      "count": 5583,
+      "share": 0.6100305944055944
+    },
+    {
+      "cause": "rescue",
+      "label": "Rescue (stuck / lost robot)",
+      "count": 2105,
+      "share": 0.23000437062937062
+    },
+    {
+      "cause": "restock_support",
+      "label": "Restock support",
+      "count": 1464,
+      "share": 0.15996503496503497
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "start_date": "2026-06-08",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 28.4,
+      "operating_hours": 1728,
+      "completed_tasks": 46565,
+      "failures": 5,
+      "interventions": 765,
+      "availability": 0.9244695216049382,
+      "mtbf": 345.6,
+      "mttr": 43.4,
+      "mission_success": 0.9524053014808148,
+      "intervention_rate": 16.4286481262751,
+      "cost_per_task": 0.1604402409973091
+    },
+    {
+      "week": 2,
+      "start_date": "2026-06-15",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 29.2,
+      "operating_hours": 1728,
+      "completed_tasks": 50355,
+      "failures": 7,
+      "interventions": 793,
+      "availability": 0.9221064814814816,
+      "mtbf": 246.85714285714286,
+      "mttr": 46.285714285714285,
+      "mission_success": 0.9583943967568185,
+      "intervention_rate": 15.748187866150333,
+      "cost_per_task": 0.14960182349398668
+    },
+    {
+      "week": 3,
+      "start_date": "2026-06-22",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 30,
+      "operating_hours": 1728,
+      "completed_tasks": 53063,
+      "failures": 8,
+      "interventions": 809,
+      "availability": 0.9166956018518518,
+      "mtbf": 216,
+      "mttr": 35.625,
+      "mission_success": 0.9634155198082719,
+      "intervention_rate": 15.246028305975914,
+      "cost_per_task": 0.1426044479588357
+    },
+    {
+      "week": 4,
+      "start_date": "2026-06-29",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 30.9,
+      "operating_hours": 1728,
+      "completed_tasks": 54146,
+      "failures": 9,
+      "interventions": 807,
+      "availability": 0.910966435185185,
+      "mtbf": 192,
+      "mttr": 47,
+      "mission_success": 0.9664269013154372,
+      "intervention_rate": 14.904148044176855,
+      "cost_per_task": 0.13968640014109443
+    },
+    {
+      "week": 5,
+      "start_date": "2026-07-06",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 31.8,
+      "operating_hours": 1728,
+      "completed_tasks": 54145,
+      "failures": 10,
+      "interventions": 793,
+      "availability": 0.9052372685185185,
+      "mtbf": 172.8,
+      "mttr": 52,
+      "mission_success": 0.9683967663471169,
+      "intervention_rate": 14.645858343337334,
+      "cost_per_task": 0.1390972356088226
+    },
+    {
+      "week": 6,
+      "start_date": "2026-07-13",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 32.6,
+      "operating_hours": 1728,
+      "completed_tasks": 53604,
+      "failures": 11,
+      "interventions": 773,
+      "availability": 0.8998360339506172,
+      "mtbf": 157.0909090909091,
+      "mttr": 51.72727272727273,
+      "mission_success": 0.9684202919497037,
+      "intervention_rate": 14.420565629430639,
+      "cost_per_task": 0.13970412323781245
+    },
+    {
+      "week": 7,
+      "start_date": "2026-07-20",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 33.3,
+      "operating_hours": 1728,
+      "completed_tasks": 53063,
+      "failures": 11,
+      "interventions": 752,
+      "availability": 0.897511574074074,
+      "mtbf": 157.0909090909091,
+      "mttr": 38.72727272727273,
+      "mission_success": 0.9674202370100273,
+      "intervention_rate": 14.171833480956598,
+      "cost_per_task": 0.14025629576238996
+    },
+    {
+      "week": 8,
+      "start_date": "2026-07-27",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 33,
+      "operating_hours": 1728,
+      "completed_tasks": 53604,
+      "failures": 11,
+      "interventions": 745,
+      "availability": 0.8985146604938271,
+      "mtbf": 157.0909090909091,
+      "mttr": 55.81818181818182,
+      "mission_success": 0.9694185731078759,
+      "intervention_rate": 13.898216551003657,
+      "cost_per_task": 0.138575103015441
+    },
+    {
+      "week": 9,
+      "start_date": "2026-08-03",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 32.1,
+      "operating_hours": 1728,
+      "completed_tasks": 54687,
+      "failures": 8,
+      "interventions": 742,
+      "availability": 0.9097511574074075,
+      "mtbf": 216,
+      "mttr": 40.375,
+      "mission_success": 0.9724207831003947,
+      "intervention_rate": 13.568124051419899,
+      "cost_per_task": 0.1357006202943972
+    },
+    {
+      "week": 10,
+      "start_date": "2026-08-10",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 31.2,
+      "operating_hours": 1728,
+      "completed_tasks": 55228,
+      "failures": 7,
+      "interventions": 734,
+      "availability": 0.9154803240740741,
+      "mtbf": 246.85714285714286,
+      "mttr": 39.42857142857143,
+      "mission_success": 0.9743996894793486,
+      "intervention_rate": 13.290359962337945,
+      "cost_per_task": 0.1340490298768686
+    },
+    {
+      "week": 11,
+      "start_date": "2026-08-17",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 30.1,
+      "operating_hours": 1728,
+      "completed_tasks": 55770,
+      "failures": 6,
+      "interventions": 727,
+      "availability": 0.921875,
+      "mtbf": 288,
+      "mttr": 56.833333333333336,
+      "mission_success": 0.9754092626276759,
+      "intervention_rate": 13.035682266451497,
+      "cost_per_task": 0.13249094176151513
+    },
+    {
+      "week": 12,
+      "start_date": "2026-08-24",
+      "period_days": 7,
+      "rows": 18,
+      "shift": "3 shifts",
+      "avg_temp_c": 29.4,
+      "operating_hours": 1728,
+      "completed_tasks": 55770,
+      "failures": 5,
+      "interventions": 712,
+      "availability": 0.9215374228395062,
+      "mtbf": 345.6,
+      "mttr": 57.6,
+      "mission_success": 0.9764168286149483,
+      "intervention_rate": 12.76672045902815,
+      "cost_per_task": 0.13191643934085887
+    }
+  ],
+  "config": {
+    "pilot_name": "AMR each-picking pilot (illustrative sample)",
+    "vendor_name": "Vendor A",
+    "pilot_start": "2026-06-08",
+    "currency": "GBP",
+    "gates": {
+      "availability_min_pct": 92,
+      "mtbf_min_hours": 200,
+      "mttr_max_minutes": 60,
+      "mission_success_min_pct": 95,
+      "interventions_max_per_1000_tasks": 10,
+      "cost_per_task_max": 0.15,
+      "payback_max_months": 24
+    },
+    "baseline": {
+      "manual_throughput_per_hour": 92,
+      "error_rate_pct": null,
+      "labor_hours_per_shift": null,
+      "cycle_time_sec": null,
+      "minutes_per_intervention": 2,
+      "fte_hours_per_week": 37.5
+    },
+    "costs": {
+      "robot_monthly_cost": 20400,
+      "integration_cost": 84000,
+      "integration_amort_months": 36,
+      "maintenance_monthly": 1950,
+      "labor_rate": 17.8,
+      "total_investment": 273000
+    }
+  },
+  "methodology": [
+    {
+      "metric": "Availability",
+      "formula": "uptime ÷ required operating time, where uptime = operating hours − downtime − charging time lost − safety-check downtime",
+      "note": "Exclusions: none. Charging and scheduled safety checks count against availability because the robot cannot work during them."
+    },
+    {
+      "metric": "MTBF",
+      "formula": "operating hours ÷ number of failures",
+      "note": "Operating hours are fleet robot-hours of required operation. With no failures, MTBF is reported as at least the failure-free operating hours, and passes its gate once those hours reach it."
+    },
+    {
+      "metric": "MTTR",
+      "formula": "total repair minutes ÷ number of failures",
+      "note": "With no failures there is nothing to repair, and the MTTR gate passes."
+    },
+    {
+      "metric": "Mission success",
+      "formula": "completed tasks ÷ assigned tasks"
+    },
+    {
+      "metric": "Intervention rate",
+      "formula": "interventions ÷ (completed tasks ÷ 1,000)"
+    },
+    {
+      "metric": "Cost per task",
+      "formula": "(robot cost + integration amortization + maintenance + support labour cost) ÷ completed tasks, over the measured period",
+      "note": "Support labour cost = support labour hours × fully loaded labour rate. Each week carries 7 days of cost, except a first or last week the pilot only partly covered."
+    },
+    {
+      "metric": "Payback",
+      "formula": "total investment ÷ monthly measured benefit, where benefit = baseline labour cost for the same completed tasks − current total monthly cost",
+      "note": "Baseline labour cost = completed tasks ÷ manual throughput per labour hour × labour rate."
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "input_sha256": "7f0383faa06cf3e62816f9dd16c995fede879edfe23d1a8829e50868ab328a90",
+    "config_sha256": "da4cacfee65dc8b542a1e65dabc36bbe1c3288191173aa60f8ce367718c88c45",
+    "report_sha256": "4159d991be45673002d323728dd283de9306d3732db282129c22a5a3c8146892"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rovidence pilot log row",
+  "description": "One row of a pilot log CSV: one shift or one day, fleet totals. Same format as the Rovidence scorecard import.",
+  "type": "object",
+  "required": [
+    "date",
+    "shift",
+    "operating_hours",
+    "assigned_tasks",
+    "completed_tasks",
+    "failures",
+    "failure_causes",
+    "downtime_minutes",
+    "repair_minutes",
+    "interventions",
+    "intervention_causes",
+    "charging_events",
+    "charging_minutes_lost",
+    "safety_events",
+    "safety_check_downtime",
+    "support_labor_hours"
+  ],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "YYYY-MM-DD. Slash dates are rejected because 08/06/2026 means different days in the UK and the US."
+    },
+    "shift": {
+      "type": "string",
+      "description": "Shift name, e.g. Early / Late / Night, or 'All' for a daily row."
+    },
+    "operating_hours": {
+      "type": "number",
+      "description": "Required (scheduled) robot operating hours, fleet total. Must be > 0.",
+      "exclusiveMinimum": 0
+    },
+    "assigned_tasks": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Tasks/missions dispatched to the fleet. Whole number."
+    },
+    "completed_tasks": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Tasks completed. Whole number, ≤ assigned_tasks."
+    },
+    "failures": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Failure events that stopped a robot. Whole number."
+    },
+    "failure_causes": {
+      "type": "string",
+      "description": "cause:count;cause:count — mechanical, software, connectivity, thermal, charging, operator_override. Must sum to failures."
+    },
+    "downtime_minutes": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Failure / stoppage downtime minutes, fleet total."
+    },
+    "repair_minutes": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Minutes spent repairing failures, fleet total."
+    },
+    "interventions": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Human interventions (rescues, exception handling, restocks). Whole number."
+    },
+    "intervention_causes": {
+      "type": "string",
+      "description": "cause:count;… — rescue, exception_handling, restock_support, other. Must sum to interventions."
+    },
+    "charging_events": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Charging events during the schedule. Whole number."
+    },
+    "charging_minutes_lost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Scheduled minutes lost to charging, fleet total."
+    },
+    "safety_events": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Safety events / near-misses. Whole number."
+    },
+    "safety_check_downtime": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Scheduled minutes lost to safety checks, fleet total."
+    },
+    "support_labor_hours": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Labour hours spent supporting the robots."
+    },
+    "ambient_temp_c": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Optional. Ambient temperature in °C, used for thermal context."
+    }
+  }
+}

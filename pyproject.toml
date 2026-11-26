@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rovidence-eval"
+version = "0.1.0"
+description = "Vendor-neutral robot pilot acceptance checks: availability, MTBF, MTTR, mission success, interventions, cost per task and payback, scored against your Go/No-Go gates."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rovidence", email = "hello@rovidence.com" }]
+keywords = ["robotics", "amr", "warehouse", "pilot", "acceptance-testing", "kpi", "availability", "mtbf", "procurement"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Manufacturing",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = ["pydantic>=2.0,<3", "typer>=0.9", "rich>=13", "pyyaml>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+rovidence-eval = "rovidence_eval.cli:main"
+
+[project.urls]
+Homepage = "https://rovidence.com/tools/robot-pilot-evaluator"
+Methodology = "https://rovidence.com/methodology"
+"Sample report" = "https://rovidence.com/sample-report"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rovidence_eval"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "schemas", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

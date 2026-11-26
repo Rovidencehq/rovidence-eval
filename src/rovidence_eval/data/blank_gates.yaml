@@ -1,0 +1,28 @@
+# Rovidence pilot config. Fill in what you have; delete a gate line to skip that gate.
+# Full reference: `rovidence-eval schema config` · Formulas: https://rovidence.com/methodology
+pilot_name: ""
+vendor_name: ""
+# pilot_start: 2026-01-05   # day 1 of week 1; defaults to the earliest row
+currency: GBP
+
+gates:
+  availability_min_pct: 92
+  mtbf_min_hours: 200
+  mttr_max_minutes: 60
+  mission_success_min_pct: 95
+  interventions_max_per_1000_tasks: 10
+  # cost_per_task_max: 0.15     # needs costs.robot_monthly_cost and costs.labor_rate
+  # payback_max_months: 24      # also needs baseline.manual_throughput_per_hour and costs.total_investment
+
+baseline:
+  # manual_throughput_per_hour: 90
+  minutes_per_intervention: 2
+  fte_hours_per_week: 37.5
+
+costs:
+  # robot_monthly_cost: 0
+  # integration_cost: 0
+  # integration_amort_months: 36
+  # maintenance_monthly: 0
+  # labor_rate: 0
+  # total_investment: 0
