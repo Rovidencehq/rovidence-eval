@@ -157,3 +157,29 @@ def test_verify_still_rejects_line_ending_changes(tmp_path):
     p = cli("verify", str(ROOT / "tests" / "fixtures" / "web_report.json"), "--log", str(changed))
     assert p.returncode == 1
     assert "SHA-256 differs" in p.stderr
+
+
+@pytest.mark.parametrize('gates,verdict,label,exit_code', [
+    ('gates:\n  availability_min_pct: 90\n', 'GO', 'GO', 0),
+    ('gates:\n  availability_min_pct: 92\n  mission_success_min_pct: 95\n  mtbf_min_hours: 200\n', 'CONDITIONAL_GO', 'CONDITIONAL GO', 2),
+    ('gates:\n  availability_min_pct: 99\n', 'NO_GO', 'NO-GO', 1),
+    ('gates: {}\n', None, 'NO VERDICT', 4),
+])
+def test_verdict_values_and_labels_across_output_formats(tmp_path, gates, verdict, label, exit_code):
+    config = tmp_path / 'gates.yaml'
+    config.write_text(gates)
+    args = ('run', str(EXAMPLES / 'sample_pilot_log.csv'), '-g', str(config))
+    json_run = cli(*args, '-f', 'json')
+    assert json_run.returncode == exit_code
+    report = json.loads(json_run.stdout)
+    assert report['verdict'] == verdict
+    assert report['verdict_label'] == label
+    markdown = cli(*args, '-f', 'markdown')
+    assert markdown.returncode == exit_code
+    assert '**Verdict: {}**'.format(label) in markdown.stdout
+    terminal = cli(*args)
+    assert terminal.returncode == exit_code
+    assert label in terminal.stdout
+    if verdict in ('CONDITIONAL_GO', 'NO_GO'):
+        assert verdict not in terminal.stdout
+        assert verdict not in markdown.stdout
